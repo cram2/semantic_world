@@ -7,7 +7,6 @@ Validates:
 - SDT-based structural state tracking
 """
 
-
 import unittest
 from unittest.mock import MagicMock
 
@@ -17,8 +16,9 @@ from semantic_digital_twin.world_description.world_entity import SemanticAnnotat
 from semantic_digital_twin.semantic_annotations.object_state import (
     ObjectState,
     FillState,
-    CutState
+    CutState,
 )
+
 
 class TestObjectState(unittest.TestCase):
 
@@ -48,7 +48,7 @@ class TestObjectState(unittest.TestCase):
             fill_state=FillState.FULL,
             confidence=0.85,
             source="CLIP",
-            timestamp=1620000000.0
+            timestamp=1620000000.0,
         )
 
         self.assertEqual(clip_state.fill_state, FillState.FULL)
@@ -58,10 +58,7 @@ class TestObjectState(unittest.TestCase):
 
     def test_sdt_cut_tracking(self):
         """Test tracking a physical structural change."""
-        sdt_state = ObjectState(
-            target=self.dummy_target,
-            cut_state=CutState.CUT
-        )
+        sdt_state = ObjectState(target=self.dummy_target, cut_state=CutState.CUT)
 
         self.assertEqual(sdt_state.cut_state, CutState.CUT)
         self.assertTrue(sdt_state.is_cut_known)
@@ -69,5 +66,5 @@ class TestObjectState(unittest.TestCase):
         self.assertTrue(sdt_state.has_state)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     unittest.main()
